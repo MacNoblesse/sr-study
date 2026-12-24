@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#eef2ec" />
+    <meta name="description" content="Révisions de la Licence 3 Systèmes et Réseaux de l'IAI Cameroun : fiches, flashcards, QCM, examens blancs et jeux." />
+    <link rel="icon" type="image/png" href="./favicon.png" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <title>Révision SR3</title>
+    <script>
+      // Applique le thème avant l'affichage pour éviter un flash.
+      try {
+        var t = JSON.parse(localStorage.getItem('sr3-prefs') || '{}').theme || 'auto'
+        var d = t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.dataset.theme = d ? 'dark' : 'light'
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
