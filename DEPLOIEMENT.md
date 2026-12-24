@@ -7,14 +7,11 @@ Trois étapes, toutes gratuites. Compte environ 20 minutes la première fois.
 1. Crée un compte sur https://supabase.com, puis **New project** (choisis un mot de passe de base de données et la région la plus proche, par ex. *West EU*).
 2. Dans **SQL Editor > New query**, colle le contenu de `supabase/schema.sql` puis clique **Run**.
 3. Dans **Authentication > Sign In / Providers > Email** : laisse *Email* activé.
-4. Dans **Authentication > Emails > Templates > Magic Link**, remplace le contenu par un message qui contient le code, par exemple :
+4. Dans **Authentication > URL Configuration** :
+   - **Site URL** : `https://macnoblesse.github.io/sr-study/`
+   - **Redirect URLs** : ajoute `https://macnoblesse.github.io/sr-study/**` (et `http://localhost:5173/**` pour tester en local).
 
-   ```html
-   <h2>Ton code Révision SR3</h2>
-   <p>Saisis ce code dans l'appli : <strong>{{ .Token }}</strong></p>
-   ```
-
-   Fais de même pour le modèle **Confirm signup** (utilisé à la toute première connexion).
+   Ne touche pas aux modèles d'e-mail : sans serveur SMTP personnel, Supabase ne permet plus de les modifier. L'e-mail par défaut contient un **lien de connexion** ; l'appli l'accepte. Ouvre ce lien **sur l'appareil qui l'a demandé**.
 5. Dans **Project Settings > API**, note :
    - **Project URL** (`https://xxxx.supabase.co`)
    - la clé **anon public**.
@@ -48,7 +45,7 @@ Si tu ne mets pas les secrets, l'appli fonctionne quand même : tu pourras colle
 
 - **Téléphone (Chrome Android)** : ouvre l'adresse, menu ⋮ > **Ajouter à l'écran d'accueil** (ou « Installer l'application »).
 - **PC (Chrome / Edge)** : icône d'installation à droite de la barre d'adresse.
-- Dans **Compte**, saisis la même adresse e-mail sur les deux appareils et entre le code reçu.
+- Dans **Compte**, saisis la même adresse e-mail sur chaque appareil, puis ouvre le lien reçu sur ce même appareil.
 
 Après la première ouverture, tout marche hors connexion. La progression est enregistrée sur l'appareil, puis envoyée au compte dès que le réseau revient ; à l'ouverture, l'appli récupère ce qui a été fait sur l'autre appareil.
 

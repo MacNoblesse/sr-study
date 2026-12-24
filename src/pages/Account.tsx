@@ -83,7 +83,7 @@ export default function Account() {
           </>
         ) : (
           <>
-            <p>Connecte-toi avec ton adresse e-mail : tu recevras un code à 6 chiffres. Utilise la même adresse sur le PC et sur le téléphone.</p>
+            <p>Connecte-toi avec ton adresse e-mail : tu recevras un lien de connexion. Fais-le une fois sur le PC et une fois sur le téléphone, avec la même adresse.</p>
             {!sent ? (
               <form
                 onSubmit={(e) => {
@@ -99,7 +99,7 @@ export default function Account() {
                   <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" />
                 </label>
                 <button className="btn primary" disabled={busy || !email}>
-                  Recevoir le code
+                  Recevoir le lien
                 </button>
               </form>
             ) : (
@@ -109,8 +109,11 @@ export default function Account() {
                   run(() => verifyCode(email.trim(), code.trim()))
                 }}
               >
+                <p className="notice">
+                  E-mail envoyé à <strong>{email.trim()}</strong>. Ouvre-le <strong>sur cet appareil</strong> et touche le lien : tu reviens ici, connecté. Pense à regarder dans les spams.
+                </p>
                 <label className="field">
-                  <span>Code reçu par e-mail</span>
+                  <span>Ou, si l'e-mail contient un code, saisis-le</span>
                   <input inputMode="numeric" autoComplete="one-time-code" value={code} onChange={(e) => setCode(e.target.value)} maxLength={8} style={{ fontFamily: 'var(--f-mono)', letterSpacing: '0.3em' }} />
                 </label>
                 <div className="row">
@@ -124,6 +127,7 @@ export default function Account() {
               </form>
             )}
             {err && <p className="notice err">{err}</p>}
+            {!err && sync.error && <p className="notice err">{sync.error}</p>}
             {!hasBuildConfig() && (
               <button
                 className="btn ghost small"

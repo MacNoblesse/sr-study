@@ -19,7 +19,7 @@ export default function Home() {
             {old > 0 ? `${old} carte${old > 1 ? 's' : ''} à revoir aujourd'hui` : next ? 'Prêt pour de nouvelles cartes' : 'Tout est à jour'}
           </h1>
           <p className="lead">
-            Les fiches vont droit à ce qui tombe aux épreuves de l'IAI. Les passages <mark>surlignés</mark> sont ceux à savoir par cœur.
+            Les fiches couvrent les bases du cours et ce qui tombe aux épreuves de l'IAI. Les passages <mark>surlignés</mark> sont ceux à savoir par cœur.
           </p>
           <div className="row" style={{ marginTop: 18 }}>
             <Link to="/reviser" className="btn primary">

@@ -67,13 +67,24 @@ export function init() {
     set({ configured: false, status: 'off' })
     return
   }
-  client = createClient(cfg.url, cfg.key, { auth: { persistSession: true, autoRefreshToken: true } })
+  // flowType 'pkce' : le lien de l'e-mail revient avec ?code=… dans l'adresse, ce qui ne gêne
+  // pas le HashRouter (contrairement aux jetons placés après le #).
+  client = createClient(cfg.url, cfg.key, {
+    auth: { persistSession: true, autoRefreshToken: true, flowType: 'pkce', detectSessionInUrl: true },
+  })
   set({ configured: true })
-  client.auth.getSession().then(({ data }) => {
+  client.auth.getSession().then(({ data, error }) => {
+    cleanUrl()
+    if (error) {
+      // Lien ouvert sur un autre appareil ou expiré.
+      set({ session: null, status: 'error', error: 'Ce lien de connexion ne marche pas ici : redemande un lien depuis cet appareil et ouvre-le sur le même appareil.' })
+      return
+    }
     set({ session: data.session, status: data.session ? 'idle' : 'off' })
     if (data.session) pull()
   })
   client.auth.onAuthStateChange((_e, session) => {
+    if (session) cleanUrl()
     const was = st.session
     set({ session, status: session ? 'idle' : 'off' })
     if (session && !was) pull()
@@ -91,9 +102,19 @@ export function init() {
   })
 }
 
+/** Adresse de l'appli sans la partie après le #, pour le lien de connexion. */
+const appUrl = () => window.location.origin + window.location.pathname
+
+/** Retire le ?code=… laissé par le lien de connexion. */
+function cleanUrl() {
+  if (!window.location.search.includes('code=')) return
+  window.history.replaceState(null, '', appUrl() + window.location.hash)
+}
+
+/** Envoie l'e-mail de connexion : un lien (modèle par défaut de Supabase) ou un code (modèle personnalisé). */
 export async function sendCode(email: string) {
   if (!client) throw new Error('Synchronisation non configurée')
-  const { error } = await client.auth.signInWithOtp({ email, options: { shouldCreateUser: true } })
+  const { error } = await client.auth.signInWithOtp({ email, options: { shouldCreateUser: true, emailRedirectTo: appUrl() } })
   if (error) throw error
 }
 
